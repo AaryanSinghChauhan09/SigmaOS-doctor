@@ -1,0 +1,44 @@
+# SigmaOS-doctor
+
+System diagnostics for SigmaOS. Checks boot/session, display, network,
+audio, storage, updates, and security health, then prints plain-language
+results with safe next steps.
+
+- **Category:** System
+- **Kind:** system_tool
+- **Language:** Bash
+
+## Usage
+
+```sh
+sigmaos-doctor          # run all checks
+```
+
+Checks performed:
+
+- **Identity** — os-release info, live ISO detection
+- **Boot / Session** — user context, session type
+- **Display / Desktop** — compositor, Hyprland, portals
+- **Network** — connectivity, DNS, default route
+- **Audio** — PipeWire/WirePlumber services
+- **Storage** — disk usage, filesystem type
+- **Updates / Packages** — pending package updates
+- **Security** — secure boot, disk encryption, firewall state
+
+Exit codes: `0` all checks passed, `1` warnings present, `2` failures.
+
+## Build & Test
+
+```sh
+bash -n sigmaos-doctor
+./sigmaos-doctor
+```
+
+Part of the SigmaOS multi-repository component ecosystem.
+
+## See Also
+
+- [[SigmaOS-update-system]] - System update manager
+- [[SigmaOS-pkg-solver]] - Dependency solver
+- [[SigmaOS-luks]] - Disk encryption manager
+- [[SigmaOS-tpm]] - TPM 2.0 utility
