@@ -113,16 +113,20 @@ else
 fi
 
 section "Updates / Packages"
-if command -v pacman >/dev/null 2>&1; then
+if command -v sigmaos-pacman >/dev/null 2>&1; then
+  ok "sigmaos-pacman available"
+  pending=$(sigmaos-pacman checkupdates 2>/dev/null | wc -l)
+elif command -v pacman >/dev/null 2>&1; then
   ok "pacman available ($(pacman --version 2>/dev/null | head -1 | awk '{print $2}'))"
   pending=$(checkupdates 2>/dev/null | wc -l || pacman -Qu 2>/dev/null | wc -l)
-  if [ "${pending:-0}" -gt 0 ]; then
-    info "$pending package update(s) pending — run: sudo sigmaos-update full"
-  else
-    ok "No pending package updates"
-  fi
 else
-  bad "pacman not found — not an Arch-based system?"
+  bad "no package manager found (sigmaos-pacman or pacman)"
+  pending=0
+fi
+if [ "${pending:-0}" -gt 0 ]; then
+  info "$pending package update(s) pending — run: sudo sigmaos-update full"
+else
+  ok "No pending package updates"
 fi
 
 section "Security"
