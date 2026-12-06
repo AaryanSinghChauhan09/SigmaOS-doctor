@@ -138,7 +138,9 @@ if command -v sigmaos-pacman >/dev/null 2>&1; then
   ok "sigmaos-pacman available"
   pending=$(sigmaos-pacman checkupdates 2>/dev/null | wc -l)
 elif command -v pacman >/dev/null 2>&1; then
-  ok "pacman available ($(pacman -v 2>/dev/null | head -1 | awk '{print $NF}'))"
+  pm_ver=$(pacman -v 2>/dev/null | head -1 || pacman --version 2>/dev/null | head -1 || true)
+  pm_ver=$(echo "$pm_ver" | grep -oE '[0-9]+\.[0-9.]+' | head -1)
+  ok "pacman available${pm_ver:+ ($pm_ver)}"
   pending=$(checkupdates 2>/dev/null | wc -l || pacman -Qu 2>/dev/null | wc -l)
 else
   bad "no package manager found (sigmaos-pacman or pacman)"
