@@ -45,9 +45,30 @@ if [ -d /run/systemd/system ]; then
 else
   bad "systemd is not running as init"
 fi
-systemctl is-system-running 2>/dev/null | grep -qE '^(running|degraded)$' \
-  && ok "system state: $(systemctl is-system-running 2>/dev/null)" \
-  || warn "system state: $(systemctl is-system-running 2>/dev/null) (degraded units may need attention)"
+if systemctl is-system-running 2>/dev/null | grep -qE '^(running|degraded)$'; then
+  ok "system state: $(systemctl is-system-running 2>/dev/null)"
+else
+  warn "system state: $(systemctl is-system-running 2>/dev/null) (degraded units may need attention)"
+fi
+failed_units=$(systemctl --failed --no-legend --plain 2>/dev/null)
+if [ -n "$failed_units" ]; then
+  warn "failed systemd units:"
+  printf '%s\n' "$failed_units" | awk '{print "      " $1}' | head -10
+  info "Inspect: systemctl status <unit>; logs: journalctl -u <unit> -b"
+else
+  ok "no failed systemd units"
+fi
+# Time sync matters for TLS, updates and logging; a stopped or unsynced
+# timesyncd is a common silent failure on laptops that suspend a lot.
+if systemctl is-active --quiet systemd-timesyncd.service 2>/dev/null; then
+  if timedatectl show -p NTPSynchronized --value 2>/dev/null | grep -q yes; then
+    ok "system clock synchronized (NTP)"
+  else
+    warn "systemd-timesyncd active but clock not yet synchronized"
+  fi
+else
+  info "systemd-timesyncd inactive (expected on systems without RTC/NTP)"
+fi
 
 section "Display / Desktop"
 # Session-aware: the installer offers Hyprland/Sway (Wayland), i3 (X11),
