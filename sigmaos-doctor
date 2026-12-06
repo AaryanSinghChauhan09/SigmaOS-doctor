@@ -138,7 +138,7 @@ if command -v sigmaos-pacman >/dev/null 2>&1; then
   ok "sigmaos-pacman available"
   pending=$(sigmaos-pacman checkupdates 2>/dev/null | wc -l)
 elif command -v pacman >/dev/null 2>&1; then
-  ok "pacman available ($(pacman --version 2>/dev/null | head -1 | awk '{print $2}'))"
+  ok "pacman available ($(pacman -v 2>/dev/null | head -1 | awk '{print $NF}'))"
   pending=$(checkupdates 2>/dev/null | wc -l || pacman -Qu 2>/dev/null | wc -l)
 else
   bad "no package manager found (sigmaos-pacman or pacman)"
@@ -157,6 +157,30 @@ else
   warn "/etc/shadow permissions look wrong: $(stat -c %a /etc/shadow 2>/dev/null)"
 fi
 if command -v fail2ban-client >/dev/null 2>&1; then info "fail2ban installed"; fi
+# Firewall: an active ruleset with zero rules is as bad as none.
+if command -v nft >/dev/null 2>&1; then
+  nft_rules=$(nft list ruleset 2>/dev/null | grep -cE '^\s+(tcp|udp|ip|ct|chain|rule)\b' || true)
+  if [ "${nft_rules:-0}" -gt 0 ]; then
+    ok "nftables ruleset active ($nft_rules rules)"
+  else
+    warn "nftables installed but no rules — host is unfirewalled"
+  fi
+elif command -v ufw >/dev/null 2>&1; then
+  ufw status 2>/dev/null | head -1 | grep -q active && ok "ufw active" || warn "ufw installed but inactive"
+elif command -v firewall-cmd >/dev/null 2>&1; then
+  firewall-cmd --state 2>/dev/null | head -1
+fi
+
+section "SigmaOS fleet"
+fleet=$(compgen -c | grep -c '^sigmaos-' || true)
+if [ "${fleet:-0}" -gt 0 ]; then
+  ok "$fleet sigmaos-* commands on PATH"
+  for tool in sigmaos-pacman sigmaos-update sigmaos-doctor sigmaos-snapshot sigmaos-timeshift; do
+    command -v "$tool" >/dev/null 2>&1 && info "  $tool"
+  done
+else
+  info "No sigmaos-* commands on PATH (component repos not installed yet)"
+fi
 
 printf '\n== Summary ==\n'
 if [ "$FAIL" -eq 0 ] && [ "$WARN" -eq 0 ]; then
