@@ -72,6 +72,26 @@ if systemctl is-active --quiet systemd-timesyncd.service 2>/dev/null; then
 else
   info "systemd-timesyncd inactive (expected on systems without RTC/NTP)"
 fi
+# Journal errors this boot and recent coredumps are the two signals that
+# turn "it feels off" into an actual lead; report counts, not noise.
+journal_errs=$(journalctl -b -p err --no-pager -q 2>/dev/null | grep -c . || true)
+# A handful of error-level lines per boot is normal on Linux; only a flood
+# is actionable, so escalate at 50 rather than crying wolf every boot.
+if [ "${journal_errs:-0}" -gt 50 ]; then
+  warn "$journal_errs error-level journal entries this boot — inspect: journalctl -b -p err"
+elif [ "${journal_errs:-0}" -gt 0 ]; then
+  info "$journal_errs error-level journal entries this boot"
+else
+  ok "no error-level journal entries this boot"
+fi
+if command -v coredumpctl >/dev/null 2>&1; then
+  dumps=$(coredumpctl list --no-pager -q 2>/dev/null | tail -n +2 | wc -l)
+  if [ "${dumps:-0}" -gt 0 ]; then
+    warn "$dumps coredump(s) recorded — inspect: coredumpctl list"
+  else
+    ok "no coredumps recorded"
+  fi
+fi
 
 section "Display / Desktop"
 # Session-aware: the installer offers Hyprland/Sway (Wayland), i3 (X11),
