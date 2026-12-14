@@ -27,3 +27,5 @@ jobs:
 
       - name: Help smoke test
         run: ./sigmaos-doctor --help
+      - name: Smoke tests
+        run: bash tests/smoke.sh
