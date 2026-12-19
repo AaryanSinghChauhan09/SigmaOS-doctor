@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# build-deb.sh — pack sigmaos-doctor as a Debian binary .deb for the
+# SigmaOS trixie-sigmaos overlay (Architecture: all — pure bash tool).
+#
+# Usage: build-deb.sh [--output=DIR]
+# Version: SIGMAOS_DEB_VERSION, else COMPONENT.toml version + "-1".
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+
+OUT="${ROOT}/dist"
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --output=*) OUT="${1#--output=}" ;;
+        --output) shift; OUT="${1:?--output requires an argument}" ;;
+        -h|--help) echo "usage: build-deb.sh [--output=DIR]"; exit 0 ;;
+        *) echo "build-deb: unknown option: $1" >&2; exit 2 ;;
+    esac
+    shift
+done
+
+if [[ -n "${SIGMAOS_DEB_VERSION:-}" ]]; then
+    VERSION="$SIGMAOS_DEB_VERSION"
+else
+    BASE="$(awk -F'"' '/^version = /{print $2; exit}' COMPONENT.toml)"
+    [[ -n "$BASE" ]] || { echo "build-deb: no version in COMPONENT.toml" >&2; exit 1; }
+    VERSION="${BASE}-1"
+fi
+
+command -v dpkg-deb >/dev/null || { echo "build-deb: dpkg-deb not installed" >&2; exit 1; }
+[[ -f sigmaos-doctor ]] || { echo "build-deb: sigmaos-doctor script missing" >&2; exit 1; }
+
+STAGE="$(mktemp -d)"
+trap 'rm -rf "$STAGE"' EXIT
+mkdir -p "${STAGE}/DEBIAN" "${STAGE}/usr/bin" "${STAGE}/usr/share/doc/sigmaos-doctor"
+install -m 755 sigmaos-doctor "${STAGE}/usr/bin/sigmaos-doctor"
+
+cat > "${STAGE}/usr/share/doc/sigmaos-doctor/copyright" <<'EOF'
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: sigmaos-doctor
+Upstream-Contact: SigmaOS Contributors <sigmaos@users.noreply.github.com>
+Source: https://github.com/AaryanSinghChauhan09/SigmaOS-doctor
+
+Files: *
+Copyright: SigmaOS Contributors
+License: GPL-3.0-or-later
+EOF
+
+cat > "${STAGE}/DEBIAN/control" <<EOF
+Package: sigmaos-doctor
+Version: ${VERSION}
+Architecture: all
+Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
+Section: utils
+Priority: optional
+Depends: bash
+Description: SigmaOS system diagnostics
+ sigmaos-doctor checks boot/session, display, network, audio, disk,
+ and update health with plain-language results and safe next steps.
+EOF
+
+mkdir -p "$OUT"
+DEB="${OUT}/sigmaos-doctor_${VERSION}_all.deb"
+dpkg-deb --build --root-owner-group "$STAGE" "$DEB" >/dev/null
+echo "$DEB"

@@ -34,6 +34,18 @@ bash -n sigmaos-doctor
 ./sigmaos-doctor
 ```
 
+## Debian package
+
+`scripts/build-deb.sh` packs the script as `sigmaos-doctor` (`Architecture: all`)
+for the SigmaOS `trixie-sigmaos` apt overlay; version comes from
+`COMPONENT.toml` + `-1` (override with `SIGMAOS_DEB_VERSION`).
+
+```sh
+scripts/build-deb.sh --output=dist
+```
+
+Publish via `SigmaOS-pkgs-deb/scripts/publish-deb.sh`.
+
 Part of the SigmaOS multi-repository component ecosystem.
 
 ## See Also
