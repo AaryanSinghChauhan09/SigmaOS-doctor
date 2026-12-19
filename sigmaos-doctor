@@ -222,6 +222,20 @@ if [ -e /sys/power/mem ]; then
 else
   info "No suspend-to-RAM support detected"
 fi
+# GPU/driver detection — report only; proprietary drivers stay opt-in.
+if command -v lspci >/dev/null 2>&1; then
+  gpus=$(lspci -nn 2>/dev/null | grep -iE 'vga compatible|3d controller' || true)
+  if [ -n "$gpus" ]; then
+    printf '%s\n' "$gpus" | sed 's/^/      /' | head -4
+    if printf '%s\n' "$gpus" | grep -qi nvidia; then
+      if command -v nvidia-smi >/dev/null 2>&1; then
+        ok "NVIDIA GPU with proprietary driver active"
+      else
+        info "NVIDIA GPU detected — proprietary driver not loaded (opt-in via non-free)"
+      fi
+    fi
+  fi
+fi
 
 section "Security"
 if [ -f /etc/shadow ] && [ "$(stat -c %a /etc/shadow)" = "640" -o "$(stat -c %a /etc/shadow)" = "600" ]; then
