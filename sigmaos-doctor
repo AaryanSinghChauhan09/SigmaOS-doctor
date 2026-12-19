@@ -200,6 +200,27 @@ if command -v bluetoothctl >/dev/null 2>&1; then
 fi
 if command -v lpstat >/dev/null 2>&1; then
   lpstat -r >/dev/null 2>&1 && ok "CUPS printing scheduler running" || info "CUPS installed (scheduler inactive)"
+  queues=$(lpstat -p 2>/dev/null | wc -l)
+  [ "${queues:-0}" -gt 0 ] && info "  $queues print queue(s) configured"
+fi
+# Wi-Fi: report the first wifi device's link state (top-10 support list).
+if command -v nmcli >/dev/null 2>&1; then
+  wifi_dev=$(nmcli -t -f DEVICE,TYPE dev status 2>/dev/null | awk -F: '$2=="wifi"{print $1; exit}')
+  if [ -n "$wifi_dev" ]; then
+    wifi_state=$(nmcli -t -f GENERAL.STATE dev show "$wifi_dev" 2>/dev/null | cut -d: -f2)
+    case "$wifi_state" in
+      *100*|*connected*) ok "Wi-Fi ($wifi_dev): connected" ;;
+      *) info "Wi-Fi ($wifi_dev): ${wifi_state:-unknown}" ;;
+    esac
+  else
+    info "No Wi-Fi device detected"
+  fi
+fi
+# Suspend: /sys/power/mem presence means the kernel offers S3.
+if [ -e /sys/power/mem ]; then
+  ok "Suspend-to-RAM supported"
+else
+  info "No suspend-to-RAM support detected"
 fi
 
 section "Security"
