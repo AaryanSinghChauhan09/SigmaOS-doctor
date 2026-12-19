@@ -29,6 +29,8 @@ grep -q 'usr/bin/sigmaos-doctor' <<<"$listing" \
     || { echo "FAIL: binary missing" >&2; exit 1; }
 grep -q 'usr/share/doc/sigmaos-doctor/copyright' <<<"$listing" \
     || { echo "FAIL: copyright missing" >&2; exit 1; }
+[ -f "$WORK/root/usr/share/doc/sigmaos-doctor/changelog.Debian.gz" ] \
+    || { echo "FAIL: changelog.Debian.gz missing" >&2; exit 1; }
 
 mkdir -p "${TMP}/x"
 dpkg-deb -x "$DEB" "${TMP}/x"

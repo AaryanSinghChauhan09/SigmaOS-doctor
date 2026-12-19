@@ -37,6 +37,14 @@ mkdir -p "${STAGE}/DEBIAN" "${STAGE}/usr/bin" "${STAGE}/usr/share/doc/sigmaos-do
 install -m 755 sigmaos-doctor "${STAGE}/usr/bin/sigmaos-doctor"
 
 cat > "${STAGE}/usr/share/doc/sigmaos-doctor/copyright" <<'EOF'
+
+# changelog.Debian.gz — Debian policy changelog for the overlay package.
+{
+    printf '%s (%s) trixie-sigmaos; urgency=medium\n\n' "sigmaos-doctor" "$VERSION"
+    printf '  * Initial SigmaOS overlay packaging.\n\n'
+    printf ' -- SigmaOS Contributors <sigmaos@users.noreply.github.com>  %s\n' \
+        "$(date -u '+%a, %d %b %Y %H:%M:%S %z')"
+} | gzip -n > "${STAGE}/usr/share/doc/sigmaos-doctor/changelog.Debian.gz"
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: sigmaos-doctor
 Upstream-Contact: SigmaOS Contributors <sigmaos@users.noreply.github.com>
