@@ -1,6 +1,6 @@
 ---
 name: sigmaos-doctor-maintenance
-description: Maintain SigmaOS-doctor (sigmaos): SigmaOS system diagnostics — checks boot/session, display, network, audio, disk, and update health with plain-language results and safe next steps.
+description: "Maintain SigmaOS-doctor (sigmaos): SigmaOS system diagnostics — checks boot/session, display, network, audio, disk, and update health with plain-language results and safe next steps."
 ---
 
 # SigmaOS-doctor Maintenance & Parity Skill
