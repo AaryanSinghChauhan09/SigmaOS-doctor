@@ -26,3 +26,5 @@ bash -n sigmaos-doctor
 ## Repository Skill
 
 - Read `.agents/skills/sigmaos-doctor-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
+- Also load `~/.agents/skills/sigmaos-universal-component-maintenance/SKILL.md` (universal rules for all SigmaOS repos).
+- Also load `~/.agents/skills/sigmaos-cli-coreutils-maintenance/SKILL.md` (domain-specific rules).
