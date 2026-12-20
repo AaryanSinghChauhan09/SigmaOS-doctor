@@ -20,7 +20,9 @@ check_field() {
 check_field Package sigmaos-doctor
 check_field Architecture all
 check_field Section utils
-check_field Depends bash
+# bash is Essential:yes — the package must not declare a Depends on it.
+[ -z "$(dpkg-deb -f "$DEB" Depends)" ] \
+    || { echo "FAIL: unexpected Depends field" >&2; exit 1; }
 [[ "$(dpkg-deb -f "$DEB" Version)" == *-* ]] \
     || { echo "FAIL: version lacks debian revision" >&2; exit 1; }
 
@@ -29,7 +31,7 @@ grep -q 'usr/bin/sigmaos-doctor' <<<"$listing" \
     || { echo "FAIL: binary missing" >&2; exit 1; }
 grep -q 'usr/share/doc/sigmaos-doctor/copyright' <<<"$listing" \
     || { echo "FAIL: copyright missing" >&2; exit 1; }
-[ -f "$WORK/root/usr/share/doc/sigmaos-doctor/changelog.Debian.gz" ] \
+grep -q 'usr/share/doc/sigmaos-doctor/changelog.Debian.gz' <<<"$listing" \
     || { echo "FAIL: changelog.Debian.gz missing" >&2; exit 1; }
 
 mkdir -p "${TMP}/x"

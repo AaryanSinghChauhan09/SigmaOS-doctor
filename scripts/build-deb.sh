@@ -37,14 +37,6 @@ mkdir -p "${STAGE}/DEBIAN" "${STAGE}/usr/bin" "${STAGE}/usr/share/doc/sigmaos-do
 install -m 755 sigmaos-doctor "${STAGE}/usr/bin/sigmaos-doctor"
 
 cat > "${STAGE}/usr/share/doc/sigmaos-doctor/copyright" <<'EOF'
-
-# changelog.Debian.gz — Debian policy changelog for the overlay package.
-{
-    printf '%s (%s) trixie-sigmaos; urgency=medium\n\n' "sigmaos-doctor" "$VERSION"
-    printf '  * Initial SigmaOS overlay packaging.\n\n'
-    printf ' -- SigmaOS Contributors <sigmaos@users.noreply.github.com>  %s\n' \
-        "$(date -u '+%a, %d %b %Y %H:%M:%S %z')"
-} | gzip -n > "${STAGE}/usr/share/doc/sigmaos-doctor/changelog.Debian.gz"
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: sigmaos-doctor
 Upstream-Contact: SigmaOS Contributors <sigmaos@users.noreply.github.com>
@@ -53,7 +45,16 @@ Source: https://github.com/AaryanSinghChauhan09/SigmaOS-doctor
 Files: *
 Copyright: SigmaOS Contributors
 License: GPL-3.0-or-later
+License-Reference: /usr/share/common-licenses/GPL-3
 EOF
+
+# changelog.Debian.gz — Debian policy changelog for the overlay package.
+{
+    printf '%s (%s) trixie-sigmaos; urgency=medium\n\n' "sigmaos-doctor" "$VERSION"
+    printf '  * Initial SigmaOS overlay packaging.\n\n'
+    printf ' -- SigmaOS Contributors <sigmaos@users.noreply.github.com>  %s\n' \
+        "$(date -u '+%a, %d %b %Y %H:%M:%S %z')"
+} | gzip -9n > "${STAGE}/usr/share/doc/sigmaos-doctor/changelog.Debian.gz"
 
 cat > "${STAGE}/DEBIAN/control" <<EOF
 Package: sigmaos-doctor
@@ -62,7 +63,6 @@ Architecture: all
 Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: utils
 Priority: optional
-Depends: bash
 Description: SigmaOS system diagnostics
  sigmaos-doctor checks boot/session, display, network, audio, disk,
  and update health with plain-language results and safe next steps.
@@ -70,5 +70,5 @@ EOF
 
 mkdir -p "$OUT"
 DEB="${OUT}/sigmaos-doctor_${VERSION}_all.deb"
-dpkg-deb --build --root-owner-group "$STAGE" "$DEB" >/dev/null
+dpkg-deb --build -Zxz --root-owner-group "$STAGE" "$DEB" >/dev/null
 echo "$DEB"
