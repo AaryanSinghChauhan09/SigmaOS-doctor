@@ -50,7 +50,7 @@ Part of the SigmaOS multi-repository component ecosystem.
 
 ## See Also
 
-- [[SigmaOS-update-system]] - System update manager
-- [[SigmaOS-pkg-solver]] - Dependency solver
-- [[SigmaOS-luks]] - Disk encryption manager
-- [[SigmaOS-tpm]] - TPM 2.0 utility
+- [SigmaOS-update-system](https://github.com/AaryanSinghChauhan09/SigmaOS-update-system) - System update manager
+- [SigmaOS-pkg-solver](https://github.com/AaryanSinghChauhan09/SigmaOS-pkg-solver) - Dependency solver
+- [SigmaOS-luks](https://github.com/AaryanSinghChauhan09/SigmaOS-luks) - Disk encryption manager
+- [SigmaOS-tpm](https://github.com/AaryanSinghChauhan09/SigmaOS-tpm) - TPM 2.0 utility
