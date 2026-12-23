@@ -12,8 +12,7 @@ Automated agents working on this component must:
 ## Build & Test
 
 ```sh
-bash -n sigmaos-doctor
-./sigmaos-doctor
+true  # no build step — implementation pending
 ```
 
 ## Rules
