@@ -13,7 +13,7 @@ Use this skill whenever modifying `SigmaOS-doctor` code, tests, manifests, or do
 |-------|-------|
 | **Name** | `SigmaOS-doctor` |
 | **Kebab** | `doctor` |
-| **Description** | SigmaOS system diagnostics — checks boot/session, display, network, audio, disk, and update health with plain-language results and safe next steps. |
+| **Description** | System diagnostics — checks boot/session, display, network, audio, disk, and update health with plain-language results and safe next steps. |
 | **Version** | 0.1.0 |
 | **Kind** | system_tool |
 | **Category** | Utilities |

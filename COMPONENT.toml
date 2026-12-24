@@ -10,7 +10,7 @@ format = "bash"
 id = "sigmaos-doctor"
 language = "shell"
 license = "GPL-3.0-or-later"
-description = "SigmaOS system diagnostics — checks boot/session, display, network, audio, disk, and update health with plain-language results and safe next steps."
+description = "System diagnostics — checks boot/session, display, network, audio, disk, and update health with plain-language results and safe next steps."
 
 [component.metadata]
 category = "sigmaos"

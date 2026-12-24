@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS system diagnostics — checks boot/session, display, network, audio, disk, and update health with plain-language results and safe next steps.
+- **Description:** System diagnostics — checks boot/session, display, network, audio, disk, and update health with plain-language results and safe next steps.
 - **Working State:** **Implemented (Tests Missing/Unverified)**
 - **Component Metadata:** Name `sigmaos-doctor` · Version `0.1.0` · Kind `system_tool` · Category `sigmaos`
 - **Declared Maturity:** `Stable` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No

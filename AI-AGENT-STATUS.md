@@ -7,7 +7,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-doctor
-- **Description:** SigmaOS system diagnostics — checks boot/session, display, network, audio, disk, and update health with plain-language results and safe next steps.
+- **Description:** System diagnostics — checks boot/session, display, network, audio, disk, and update health with plain-language results and safe next steps.
 - **Implementation:** 4 shell script(s), ~244 LOC + shell tool(s): `sigmaos-doctor`
 - **Language:** shell · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1

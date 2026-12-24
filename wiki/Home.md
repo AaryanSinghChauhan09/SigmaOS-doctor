@@ -1,10 +1,10 @@
 # SigmaOS-doctor
 
-SigmaOS system diagnostics — checks boot/session, display, network, audio, disk, and update health with plain-language results and safe next steps.
+System diagnostics — checks boot/session, display, network, audio, disk, and update health with plain-language results and safe next steps.
 
 ## Overview
 
-`SigmaOS-doctor` — SigmaOS system diagnostics — checks boot/session, display, network, audio, disk, and update health with plain-language results and safe next steps. It follows the fleet-wide
+`SigmaOS-doctor` — System diagnostics — checks boot/session, display, network, audio, disk, and update health with plain-language results and safe next steps. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 

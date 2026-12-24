@@ -1,6 +1,6 @@
 # SigmaOS-doctor Component Wiki
 
-SigmaOS system diagnostics — checks boot/session, display, network, audio, disk, and update health with plain-language results and safe next steps.
+System diagnostics — checks boot/session, display, network, audio, disk, and update health with plain-language results and safe next steps.
 
 ## Overview
 
