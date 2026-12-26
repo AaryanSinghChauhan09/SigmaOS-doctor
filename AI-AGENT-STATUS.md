@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** 4 shell script(s), ~244 LOC + shell tool(s): `sigmaos-doctor`
 - **Language:** shell · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** skills: add 10-distro parity benchmarks (2026-12-24)
+- **Last commit:** docs: AGENTS.md build/test — sigmaos-doctor script + smoke tests exist (2026-12-26)
 - **Working tree:** clean
 
 ## Connection status
