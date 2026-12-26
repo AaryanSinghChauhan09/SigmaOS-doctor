@@ -12,7 +12,9 @@ Automated agents working on this component must:
 ## Build & Test
 
 ```sh
-true  # no build step — implementation pending
+bash -n sigmaos-doctor
+./sigmaos-doctor --help
+./tests/smoke.sh
 ```
 
 ## Rules
