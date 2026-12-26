@@ -258,10 +258,11 @@ if command -v lspci >/dev/null 2>&1; then
 fi
 
 section "Security"
-if [ -f /etc/shadow ] && [ "$(stat -c %a /etc/shadow)" = "640" -o "$(stat -c %a /etc/shadow)" = "600" ]; then
+shadow_perm="$(stat -c %a /etc/shadow 2>/dev/null || echo "")"
+if [ -f /etc/shadow ] && { [ "$shadow_perm" = "640" ] || [ "$shadow_perm" = "600" ]; }; then
   ok "/etc/shadow permissions correct"
 else
-  warn "/etc/shadow permissions look wrong: $(stat -c %a /etc/shadow 2>/dev/null)"
+  warn "/etc/shadow permissions look wrong: $shadow_perm"
 fi
 if command -v fail2ban-client >/dev/null 2>&1; then info "fail2ban installed"; fi
 # Firewall: an active ruleset with zero rules is as bad as none.
