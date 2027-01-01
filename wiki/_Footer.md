@@ -1,0 +1,1 @@
+**SigmaOS-doctor** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-doctor) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-doctor/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
