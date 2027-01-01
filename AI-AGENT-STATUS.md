@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-doctor
 - **Description:** System diagnostics — checks boot/session, display, network, audio, disk, and update health with plain-language results and safe next steps.
-- **Implementation:** 4 shell script(s), ~244 LOC + shell tool(s): `sigmaos-doctor`
+- **Implementation:** 4 shell script(s), ~269 LOC + shell tool(s): `sigmaos-doctor`
 - **Language:** shell · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: AGENTS.md build/test — sigmaos-doctor script + smoke tests exist (2026-12-26)
+- **Last commit:** docs(wiki): add _Sidebar.md navigation generated from wiki pages (2027-01-01)
 - **Working tree:** clean
 
 ## Connection status
