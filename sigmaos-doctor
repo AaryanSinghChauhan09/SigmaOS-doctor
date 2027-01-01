@@ -213,6 +213,19 @@ if [ "${pending:-0}" -gt 0 ]; then
 else
   ok "No pending package updates"
 fi
+if command -v apt-get >/dev/null 2>&1 && command -v dpkg >/dev/null 2>&1; then
+  if ls /etc/apt/sources.list.d/*.sources >/dev/null 2>&1; then
+    ok "deb822 .sources configured"
+  else
+    info "No deb822 .sources files in /etc/apt/sources.list.d"
+  fi
+  if [ -f /etc/apt/trusted.gpg ]; then
+    warn "Legacy /etc/apt/trusted.gpg present — migrate to signed-by= keyrings"
+  fi
+  if [ -f /var/run/reboot-required ]; then
+    warn "System reboot required to finish pending updates (/var/run/reboot-required)"
+  fi
+fi
 
 section "Hardware / Peripherals"
 if command -v bluetoothctl >/dev/null 2>&1; then
@@ -265,6 +278,15 @@ else
   warn "/etc/shadow permissions look wrong: $shadow_perm"
 fi
 if command -v fail2ban-client >/dev/null 2>&1; then info "fail2ban installed"; fi
+if [ -r /sys/module/apparmor/parameters/enabled ]; then
+  if [ "$(cat /sys/module/apparmor/parameters/enabled 2>/dev/null)" = "Y" ]; then
+    ok "AppArmor MAC confinement active"
+  else
+    warn "AppArmor module present but disabled"
+  fi
+elif command -v aa-enabled >/dev/null 2>&1; then
+  aa-enabled --quiet 2>/dev/null && ok "AppArmor MAC confinement active" || warn "AppArmor installed but inactive"
+fi
 # Firewall: an active ruleset with zero rules is as bad as none.
 if command -v nft >/dev/null 2>&1; then
   nft_rules=$(nft list ruleset 2>/dev/null | grep -cE '^\s+(tcp|udp|ip|ct|chain|rule)\b' || true)
