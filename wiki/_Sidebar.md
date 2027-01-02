@@ -1,6 +1,7 @@
 ## SigmaOS-doctor
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-doctor — Development Plan
 - [doctor_Wiki](doctor_Wiki.md) — SigmaOS-doctor Component Wiki
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-doctor — Regression Matrix
 - [SIGMAOS-DOCTOR_Wiki](SIGMAOS-DOCTOR_Wiki.md) — SigmaOS-SigmaOS-doctor Component Wiki
